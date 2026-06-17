@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Playfair Display", serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.625rem;
+
+    --background: 0.97 0.005 85;
+    --foreground: 0.18 0.01 260;
+    --card: 0.99 0.01 80;
+    --card-foreground: 0.18 0.01 260;
+    --popover: 0.99 0.01 80;
+    --popover-foreground: 0.18 0.01 260;
+
+    --primary: 0.55 0.12 25;
+    --primary-foreground: 0.99 0.01 80;
+
+    --secondary: 0.94 0.02 85;
+    --secondary-foreground: 0.25 0.02 260;
+    --muted: 0.92 0.015 85;
+    --muted-foreground: 0.5 0.02 260;
+
+    --accent: 0.65 0.1 180;
+    --accent-foreground: 0.15 0.01 260;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0.01 80;
+
+    --border: 0.88 0.015 85;
+    --input: 0.88 0.015 85;
+    --ring: 0.55 0.12 25;
+
+    --chart-1: 0.65 0.18 25;
+    --chart-2: 0.75 0.15 85;
+    --chart-3: 0.6 0.14 175;
+    --chart-4: 0.55 0.16 300;
+    --chart-5: 0.7 0.12 145;
+
+    --sidebar: 0.96 0.008 85;
+    --sidebar-foreground: 0.18 0.01 260;
+    --sidebar-primary: 0.55 0.12 25;
+    --sidebar-primary-foreground: 0.99 0.01 80;
+    --sidebar-accent: 0.92 0.015 85;
+    --sidebar-accent-foreground: 0.25 0.02 260;
+    --sidebar-border: 0.88 0.015 85;
+    --sidebar-ring: 0.55 0.12 25;
+  }
+
+  .dark {
+    --background: 0.15 0.02 260;
+    --foreground: 0.94 0.01 85;
+    --card: 0.2 0.015 260;
+    --card-foreground: 0.94 0.01 85;
+    --popover: 0.22 0.015 260;
+    --popover-foreground: 0.94 0.01 85;
+
+    --primary: 0.75 0.1 25;
+    --primary-foreground: 0.15 0.02 260;
+
+    --secondary: 0.25 0.015 260;
+    --secondary-foreground: 0.85 0.01 85;
+    --muted: 0.25 0.015 260;
+    --muted-foreground: 0.55 0.02 85;
+
+    --accent: 0.7 0.08 180;
+    --accent-foreground: 0.15 0.02 260;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.15 0.02 260;
+
+    --border: 0.3 0.015 260;
+    --input: 0.3 0.015 260;
+    --ring: 0.75 0.1 25;
+
+    --chart-1: 0.7 0.16 25;
+    --chart-2: 0.8 0.12 85;
+    --chart-3: 0.65 0.12 175;
+    --chart-4: 0.6 0.14 300;
+    --chart-5: 0.75 0.1 145;
+
+    --sidebar: 0.18 0.015 260;
+    --sidebar-foreground: 0.94 0.01 85;
+    --sidebar-primary: 0.75 0.1 25;
+    --sidebar-primary-foreground: 0.15 0.02 260;
+    --sidebar-accent: 0.25 0.015 260;
+    --sidebar-accent-foreground: 0.85 0.01 85;
+    --sidebar-border: 0.3 0.015 260;
+    --sidebar-ring: 0.75 0.1 25;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shimmer-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(
+      120deg,
+      oklch(0.65 0.18 25),
+      oklch(0.75 0.15 85),
+      oklch(0.6 0.14 175),
+      oklch(0.55 0.16 300),
+      oklch(0.7 0.12 145),
+      oklch(0.65 0.18 25)
+    );
+    background-size: 300% 300%;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: shimmer-sweep 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      120deg,
+      oklch(0.55 0.12 25),
+      oklch(0.65 0.1 180),
+      oklch(0.6 0.14 175),
+      oklch(0.55 0.16 300),
+      oklch(0.7 0.12 145),
+      oklch(0.55 0.12 25)
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer-sweep 4s ease-in-out infinite;
+  }
+
+  .shimmer-glow {
+    box-shadow: 0 0 6px oklch(0.65 0.18 25 / 0.25), 0 0 12px
+      oklch(0.6 0.14 175 / 0.15), 0 0 18px oklch(0.55 0.16 300 / 0.1);
+    animation: shimmer-glow-pulse 3s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer-glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 6px oklch(0.65 0.18 25 / 0.25), 0 0 12px
+      oklch(0.6 0.14 175 / 0.15), 0 0 18px oklch(0.55 0.16 300 / 0.1);
+  }
+  33% {
+    box-shadow: 0 0 8px oklch(0.75 0.15 85 / 0.3), 0 0 14px
+      oklch(0.7 0.12 145 / 0.2), 0 0 20px oklch(0.65 0.18 25 / 0.15);
+  }
+  66% {
+    box-shadow: 0 0 6px oklch(0.55 0.16 300 / 0.25), 0 0 12px
+      oklch(0.6 0.14 175 / 0.15), 0 0 18px oklch(0.75 0.15 85 / 0.1);
+  }
+}

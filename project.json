@@ -1,0 +1,20 @@
+{
+  "overview": "A multi-workspace Teams-like IM app with Internet Identity, email, and Gmail sign-in, group video calls, file sharing, and message search.",
+  "features": [
+    "Create and switch between workspaces",
+    "Sign in with Internet Identity, email, or Gmail",
+    "Real-time messaging in channels and DMs",
+    "Group video calls embedded inline",
+    "File sharing with downloadable list",
+    "Message search across channels and DMs"
+  ],
+  "category": "productivity",
+  "tags": [
+    "chat",
+    "messaging",
+    "video-calls",
+    "collaboration",
+    "workspace"
+  ],
+  "last_updated": "2026-06-17T20:20:22.356Z"
+}

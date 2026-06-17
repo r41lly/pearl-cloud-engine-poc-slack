@@ -1,0 +1,252 @@
+// Version: 4.0.0
+type AuthProvider__1026561943 = {#emailPassword; #google; #internetIdentity};
+type AuthProvider__291166658 = {#emailPassword; #google; #internetIdentity};
+type ChannelId__169636457 = ChannelId__821026820;
+type ChannelId__188676088 = Nat;
+type ChannelId__821026820 = Nat;
+type Channel__20392000 =
+  {
+    createdAt : Timestamp__233637616;
+    createdBy : UserId__343168941;
+    description : ?Text;
+    id : ChannelId__169636457;
+    isDirectMessage : Bool;
+    name : Text;
+    workspaceId : WorkspaceId__994436541
+  };
+type Channel__24612473 =
+  {
+    createdAt : Timestamp__577107052;
+    createdBy : UserId__356880519;
+    description : ?Text;
+    id : ChannelId__188676088;
+    isDirectMessage : Bool;
+    name : Text;
+    workspaceId : WorkspaceId__606165885
+  };
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type FileId__283657257 = Nat;
+type FileId__421305840 = FileId__283657257;
+type FileId__989917797 = Nat;
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type MessageId__1064292327 = Nat;
+type MessageId__291319400 = Nat;
+type MessageId__883709611 = MessageId__291319400;
+type Message__395370229 =
+  {
+    authorId : UserId__356880519;
+    channelId : ChannelId__188676088;
+    content : Text;
+    createdAt : Timestamp__577107052;
+    editedAt : ?Timestamp__577107052;
+    fileIds : [FileId__989917797];
+    id : MessageId__1064292327
+  };
+type Message__804209456 =
+  {
+    authorId : UserId__343168941;
+    channelId : ChannelId__169636457;
+    content : Text;
+    createdAt : Timestamp__233637616;
+    editedAt : ?Timestamp__233637616;
+    fileIds : [FileId__421305840];
+    id : MessageId__883709611
+  };
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__740731342 =
+  {
+    channels : Map__222667396<ChannelId__188676088, Channel__24612473>;
+    files : Map__222667396<FileId__989917797, SharedFile__57395859>;
+    members : Map__222667396<Text, WorkspaceMember__561643091>;
+    messages : Map__222667396<MessageId__1064292327, Message__395370229>;
+    nextCallId : {var nextId : Nat};
+    nextChannelId : {var nextId : Nat};
+    nextFileId : {var nextId : Nat};
+    nextMessageId : {var nextId : Nat};
+    nextWorkspaceId : {var nextId : Nat};
+    sessions : Map__222667396<Text, Session__923872038>;
+    users : Map__222667396<UserId__356880519, User__376299832>;
+    videoCalls : Map__222667396<Nat, VideoCall__668955949>;
+    workspaces : Map__222667396<WorkspaceId__606165885, Workspace__192838905>
+  };
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldActor__613437043 = {};
+type Session__71599859 =
+  {
+    expiresAt : Timestamp__608627923;
+    token : Text;
+    userId : UserId__911210446
+  };
+type Session__923872038 =
+  {
+    expiresAt : Timestamp__577107052;
+    token : Text;
+    userId : UserId__356880519
+  };
+type SharedFile__57395859 =
+  {
+    id : FileId__989917797;
+    mimeType : Text;
+    name : Text;
+    size : Nat;
+    uploadedAt : Timestamp__577107052;
+    uploadedBy : UserId__356880519;
+    url : Text
+  };
+type SharedFile__747316408 =
+  {
+    id : FileId__421305840;
+    mimeType : Text;
+    name : Text;
+    size : Nat;
+    uploadedAt : Timestamp__233637616;
+    uploadedBy : UserId__343168941;
+    url : Text
+  };
+type Timestamp__233637616 = Timestamp__301639476;
+type Timestamp__301639476 = Nat;
+type Timestamp__48838777 = Timestamp__301639476;
+type Timestamp__577107052 = Nat;
+type Timestamp__608627923 = Timestamp__301639476;
+type UserId__158757552 = Principal;
+type UserId__343168941 = UserId__158757552;
+type UserId__356880519 = Principal;
+type UserId__698686693 = UserId__158757552;
+type UserId__911210446 = UserId__158757552;
+type User__376299832 =
+  {
+    authProvider : AuthProvider__1026561943;
+    avatarUrl : ?Text;
+    createdAt : Timestamp__577107052;
+    displayName : ?Text;
+    email : ?Text;
+    id : UserId__356880519;
+    passwordHash : ?Text;
+    principal : ?Principal
+  };
+type User__455962502 =
+  {
+    authProvider : AuthProvider__291166658;
+    avatarUrl : ?Text;
+    createdAt : Timestamp__608627923;
+    displayName : ?Text;
+    email : ?Text;
+    id : UserId__911210446;
+    passwordHash : ?Text;
+    principal : ?Principal
+  };
+type VideoCall__570433859 =
+  {
+    channelId : ChannelId__169636457;
+    endedAt : ?Timestamp__233637616;
+    id : Nat;
+    participants : [UserId__343168941];
+    startedAt : Timestamp__233637616;
+    startedBy : UserId__343168941
+  };
+type VideoCall__668955949 =
+  {
+    channelId : ChannelId__188676088;
+    endedAt : ?Timestamp__577107052;
+    id : Nat;
+    participants : [UserId__356880519];
+    startedAt : Timestamp__577107052;
+    startedBy : UserId__356880519
+  };
+type WorkspaceId__377827389 = Nat;
+type WorkspaceId__606165885 = Nat;
+type WorkspaceId__914071643 = WorkspaceId__377827389;
+type WorkspaceId__994436541 = WorkspaceId__377827389;
+type WorkspaceMember__1023596182 =
+  {
+    joinedAt : Timestamp__48838777;
+    role : WorkspaceRole__889499514;
+    userId : UserId__698686693;
+    workspaceId : WorkspaceId__914071643
+  };
+type WorkspaceMember__561643091 =
+  {
+    joinedAt : Timestamp__577107052;
+    role : WorkspaceRole__759555043;
+    userId : UserId__356880519;
+    workspaceId : WorkspaceId__606165885
+  };
+type WorkspaceRole__759555043 = {#admin; #member; #owner};
+type WorkspaceRole__889499514 = {#admin; #member; #owner};
+type Workspace__192838905 =
+  {
+    createdAt : Timestamp__577107052;
+    description : ?Text;
+    id : WorkspaceId__606165885;
+    name : Text;
+    ownerId : UserId__356880519
+  };
+type Workspace__286466142 =
+  {
+    createdAt : Timestamp__48838777;
+    description : ?Text;
+    id : WorkspaceId__914071643;
+    name : Text;
+    ownerId : UserId__698686693
+  };
+{
+  "20250617_000000_Initial" :
+    (old : OldActor__613437043) -> NewActor__740731342
+}
+actor  {
+  stable var channels :
+    {
+      var root : Node__1000929467<ChannelId__169636457, Channel__20392000>;
+      var size : Nat__1040412405
+    };
+  stable var files :
+    {
+      var root : Node__1000929467<FileId__421305840, SharedFile__747316408>;
+      var size : Nat__1040412405
+    };
+  stable var members :
+    {
+      var root : Node__1000929467<Text, WorkspaceMember__1023596182>;
+      var size : Nat__1040412405
+    };
+  stable var messages :
+    {
+      var root : Node__1000929467<MessageId__883709611, Message__804209456>;
+      var size : Nat__1040412405
+    };
+  stable var nextCallId : {var nextId : Nat};
+  stable var nextChannelId : {var nextId : Nat};
+  stable var nextFileId : {var nextId : Nat};
+  stable var nextMessageId : {var nextId : Nat};
+  stable var nextWorkspaceId : {var nextId : Nat};
+  stable var sessions :
+    {
+      var root : Node__1000929467<Text, Session__71599859>;
+      var size : Nat__1040412405
+    };
+  stable var users :
+    {
+      var root : Node__1000929467<UserId__911210446, User__455962502>;
+      var size : Nat__1040412405
+    };
+  stable var videoCalls :
+    {
+      var root : Node__1000929467<Nat, VideoCall__570433859>;
+      var size : Nat__1040412405
+    };
+  stable var workspaces :
+    {
+      var root :
+        Node__1000929467<WorkspaceId__914071643, Workspace__286466142>;
+      var size : Nat__1040412405
+    }
+};

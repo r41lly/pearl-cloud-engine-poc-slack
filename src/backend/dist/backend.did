@@ -1,0 +1,215 @@
+type WorkspaceRole = 
+ variant {
+   admin;
+   member;
+   owner;
+ };
+type WorkspaceMember = 
+ record {
+   joinedAt: Timestamp;
+   role: WorkspaceRole;
+   userId: UserId;
+   workspaceId: WorkspaceId;
+ };
+type WorkspaceId = nat;
+type Workspace = 
+ record {
+   createdAt: Timestamp;
+   description: opt text;
+   id: WorkspaceId;
+   name: text;
+   ownerId: UserId;
+ };
+type VideoCall = 
+ record {
+   channelId: ChannelId;
+   endedAt: opt Timestamp;
+   id: nat;
+   participants: vec UserId;
+   startedAt: Timestamp;
+   startedBy: UserId;
+ };
+type UserId = principal;
+type User = 
+ record {
+   authProvider: AuthProvider;
+   avatarUrl: opt text;
+   createdAt: Timestamp;
+   displayName: opt text;
+   email: opt text;
+   id: UserId;
+   passwordHash: opt text;
+   "principal": opt principal;
+ };
+type UpdateWorkspaceRequest = 
+ record {
+   description: opt text;
+   id: WorkspaceId;
+   name: opt text;
+ };
+type Timestamp = nat;
+type SharedFile = 
+ record {
+   id: FileId;
+   mimeType: text;
+   name: text;
+   size: nat;
+   uploadedAt: Timestamp;
+   uploadedBy: UserId;
+   url: text;
+ };
+type Session = 
+ record {
+   expiresAt: Timestamp;
+   token: text;
+   userId: UserId;
+ };
+type SendMessageRequest = 
+ record {
+   channelId: ChannelId;
+   content: text;
+   fileIds: vec FileId;
+ };
+type SearchMessagesResult = 
+ record {
+   messages: vec Message;
+   totalCount: nat;
+ };
+type SearchMessagesRequest = 
+ record {
+   channelId: opt ChannelId;
+   searchQuery: text;
+   workspaceId: WorkspaceId;
+ };
+type RegisterRequest = 
+ record {
+   authProvider: AuthProvider;
+   displayName: opt text;
+   email: opt text;
+   password: opt text;
+ };
+type MessageId = nat;
+type Message = 
+ record {
+   authorId: UserId;
+   channelId: ChannelId;
+   content: text;
+   createdAt: Timestamp;
+   editedAt: opt Timestamp;
+   fileIds: vec FileId;
+   id: MessageId;
+ };
+type LoginRequest = 
+ record {
+   authProvider: AuthProvider;
+   email: opt text;
+   password: opt text;
+ };
+type FileId = nat;
+type CreateWorkspaceRequest = 
+ record {
+   description: opt text;
+   name: text;
+ };
+type CreateChannelRequest = 
+ record {
+   description: opt text;
+   isDirectMessage: bool;
+   name: text;
+   workspaceId: WorkspaceId;
+ };
+type ChannelId = nat;
+type Channel = 
+ record {
+   createdAt: Timestamp;
+   createdBy: UserId;
+   description: opt text;
+   id: ChannelId;
+   isDirectMessage: bool;
+   name: text;
+   workspaceId: WorkspaceId;
+ };
+type AuthProvider = 
+ variant {
+   emailPassword;
+   google;
+   internetIdentity;
+ };
+service : {
+  __channels: (ko: opt ChannelId, count: opt nat) ->
+   (vec record {
+          ChannelId;
+          Channel;
+        }) query;
+  __files: (ko: opt FileId, count: opt nat) ->
+   (vec record {
+          FileId;
+          SharedFile;
+        }) query;
+  __members: (ko: opt text, count: opt nat) ->
+   (vec record {
+          text;
+          WorkspaceMember;
+        }) query;
+  __messages: (ko: opt MessageId, count: opt nat) ->
+   (vec record {
+          MessageId;
+          Message;
+        }) query;
+  __nextCallId: () -> (reserved) query;
+  __nextChannelId: () -> (reserved) query;
+  __nextFileId: () -> (reserved) query;
+  __nextMessageId: () -> (reserved) query;
+  __nextWorkspaceId: () -> (reserved) query;
+  __sessions: (ko: opt text, count: opt nat) ->
+   (vec record {
+          text;
+          Session;
+        }) query;
+  __users: (ko: opt UserId, count: opt nat) ->
+   (vec record {
+          UserId;
+          User;
+        }) query;
+  __videoCalls: (ko: opt nat, count: opt nat) ->
+   (vec record {
+          nat;
+          VideoCall;
+        }) query;
+  __workspaces: (ko: opt WorkspaceId, count: opt nat) ->
+   (vec record {
+          WorkspaceId;
+          Workspace;
+        }) query;
+  addMember: (workspaceId: WorkspaceId, userId: UserId, role:
+   WorkspaceRole) -> (WorkspaceMember);
+  createChannel: (request: CreateChannelRequest) -> (Channel);
+  createWorkspace: (request: CreateWorkspaceRequest) -> (Workspace);
+  deleteChannel: (channelId: ChannelId) -> (bool);
+  deleteMessage: (messageId: MessageId) -> (bool);
+  deleteWorkspace: (workspaceId: WorkspaceId) -> (bool);
+  editMessage: (messageId: MessageId, newContent: text) -> (opt Message);
+  endVideoCall: (callId: nat) -> (opt VideoCall);
+  getActiveVideoCall: (channelId: ChannelId) -> (opt VideoCall) query;
+  getChannel: (channelId: ChannelId) -> (opt Channel) query;
+  getFiles: (channelId: ChannelId) -> (vec SharedFile) query;
+  getMembers: (workspaceId: WorkspaceId) -> (vec WorkspaceMember) query;
+  getMessages: (channelId: ChannelId, limit: nat, offset: nat) ->
+   (vec Message) query;
+  getUser: (userId: UserId) -> (opt User) query;
+  getWorkspace: (workspaceId: WorkspaceId) -> (opt Workspace) query;
+  listChannels: (workspaceId: WorkspaceId) -> (vec Channel) query;
+  listWorkspaces: () -> (vec Workspace);
+  login: (request: LoginRequest) -> (opt Session);
+  logout: (token: text) -> (bool);
+  register: (request: RegisterRequest) -> (User);
+  removeMember: (workspaceId: WorkspaceId, userId: UserId) -> (bool);
+  searchMessages: (request: SearchMessagesRequest) ->
+   (SearchMessagesResult) query;
+  sendMessage: (request: SendMessageRequest) -> (Message);
+  startVideoCall: (channelId: ChannelId) -> (VideoCall);
+  updateWorkspace: (request: UpdateWorkspaceRequest) -> (opt Workspace);
+  uploadFile: (name: text, mimeType: text, size: nat, url: text) ->
+   (SharedFile);
+  validateSession: (token: text) -> (opt User);
+}
